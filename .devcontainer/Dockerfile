@@ -1,11 +1,10 @@
-FROM ubuntu:25.10
+FROM ubuntu:24.04
 
 # Update the package database
-RUN apt clean
-RUN apt update
+RUN apt clean && apt update
 
 # Install common tools
-RUN apt install -y python3-minimal python3-pip pipx git less vim sudo cmake make g++-15 clang-format clangd-20
+RUN apt install -y python3-minimal python3-pip pipx git less vim sudo cmake make g++-14 clang-format clangd-19
 
 # Install additional tools and libraries
 RUN apt install -y gnuplot
@@ -17,9 +16,9 @@ RUN apt autoremove -y \
     && rm -rf /var/cache/apt/* \
     && rm -rf /tmp/*
 
-# Update  gcc/g++ version to the latest ones
-RUN ln -fs /usr/bin/g++-15 /usr/bin/g++
-RUN ln -fs /usr/bin/gcc-15 /usr/bin/gcc
+# Update gcc/g++ version to the latest ones
+RUN ln -fs /usr/bin/g++-14 /usr/bin/g++ \
+    && ln -fs /usr/bin/gcc-14 /usr/bin/gcc
 
 ARG USERNAME=dev
 ARG USER_UID=1000
